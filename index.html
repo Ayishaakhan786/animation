@@ -1,0 +1,407 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>My Forever Love ❤️</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: #050102;
+    color: white;
+    font-family: 'Georgia', serif;
+    overflow: hidden;
+}
+
+/* BACKGROUND */
+
+.background {
+    position: fixed;
+    inset: 0;
+    background:
+        radial-gradient(ellipse at center,
+        #300711 0%,
+        #120307 45%,
+        #050102 100%);
+    z-index: -2;
+}
+
+/* GLOW */
+
+.glow {
+    position: fixed;
+    width: 350px;
+    height: 350px;
+    background: #a50029;
+    filter: blur(140px);
+    opacity: 0.17;
+    top: 30%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: -1;
+}
+
+/* FALLING PETALS */
+
+.petal {
+    position: fixed;
+    top: -30px;
+    width: 15px;
+    height: 21px;
+    background: linear-gradient(
+        135deg,
+        #ff5367,
+        #a00025 75%
+    );
+    border-radius: 90% 10% 90% 10%;
+    opacity: 0;
+    pointer-events: none;
+    animation: fall linear infinite;
+    z-index: 1;
+}
+
+@keyframes fall {
+    0% {
+        transform: translateY(-30px) rotate(0deg);
+        opacity: 0;
+    }
+
+    10% {
+        opacity: 0.9;
+    }
+
+    50% {
+        transform: translateY(55vh) translateX(65px)
+        rotate(180deg);
+    }
+
+    90% {
+        opacity: 0.8;
+    }
+
+    100% {
+        transform: translateY(110vh) translateX(-65px)
+        rotate(420deg);
+        opacity: 0;
+    }
+}
+
+/* MAIN CONTENT */
+
+.container {
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 25px;
+}
+
+.card {
+    width: min(100%, 520px);
+    padding: 35px 25px;
+    border: 1px solid rgba(255, 65, 95, 0.22);
+    border-radius: 25px;
+    background: rgba(25, 3, 10, 0.55);
+    backdrop-filter: blur(12px);
+    box-shadow:
+        0 0 40px rgba(180, 0, 40, 0.14),
+        inset 0 0 25px rgba(255, 0, 50, 0.04);
+
+    animation: appear 2s ease forwards;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* SMALL HEADING */
+
+.small-title {
+    color: #ff7588;
+    font-size: 13px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+}
+
+/* HEART */
+
+.heart {
+    color: #ff244f;
+    font-size: 55px;
+    display: inline-block;
+    text-shadow: 0 0 20px #ff1744;
+    animation: heartbeat 1.4s infinite;
+}
+
+@keyframes heartbeat {
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    25% {
+        transform: scale(1.18);
+    }
+
+    40% {
+        transform: scale(1);
+    }
+
+    60% {
+        transform: scale(1.12);
+    }
+}
+
+/* TITLE */
+
+h1 {
+    font-size: clamp(35px, 8vw, 55px);
+    color: #ff526c;
+    font-weight: normal;
+    margin: 20px 0 12px;
+    text-shadow: 0 0 22px rgba(255, 25, 70, 0.5);
+}
+
+.subtitle {
+    color: #f4c2cb;
+    font-size: 17px;
+    letter-spacing: 1px;
+    font-style: italic;
+    margin-bottom: 30px;
+}
+
+/* MESSAGE */
+
+.message {
+    color: #f4d9dd;
+    font-size: 17px;
+    line-height: 1.9;
+    margin: 20px auto;
+    max-width: 400px;
+}
+
+.highlight {
+    color: #ff7188;
+}
+
+/* DIVIDER */
+
+.divider {
+    width: 75px;
+    height: 1px;
+    margin: 25px auto;
+    background: #e83959;
+    box-shadow: 0 0 10px #ff244f;
+}
+
+/* BUTTON */
+
+button {
+    background: linear-gradient(135deg, #b40030, #ef3659);
+    border: none;
+    color: white;
+    padding: 14px 28px;
+    border-radius: 30px;
+    font-size: 15px;
+    letter-spacing: 1px;
+    cursor: pointer;
+    margin-top: 20px;
+    box-shadow: 0 0 20px rgba(255, 30, 75, 0.3);
+    transition: 0.3s;
+    font-family: Georgia, serif;
+}
+
+button:hover {
+    transform: scale(1.07);
+    box-shadow: 0 0 30px #ff244f;
+}
+
+/* SECRET MESSAGE */
+
+.secret {
+    display: none;
+    color: #ff9cac;
+    font-size: 19px;
+    font-style: italic;
+    line-height: 1.8;
+    margin-top: 25px;
+    animation: appear 1.5s ease;
+}
+
+.secret.show {
+    display: block;
+}
+
+/* FOOTER */
+
+.footer {
+    color: #c98b96;
+    font-size: 13px;
+    margin-top: 30px;
+    letter-spacing: 2px;
+}
+
+@media(max-width: 480px) {
+    .card {
+        padding: 30px 19px;
+    }
+
+    .message {
+        font-size: 15px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="background"></div>
+<div class="glow"></div>
+
+<div class="container">
+
+    <div class="card">
+
+        <div class="small-title">
+            A little something for you
+        </div>
+
+        <div class="heart">♥</div>
+
+        <h1>My Love ❤️</h1>
+
+        <div class="subtitle">
+            You're my favourite part of every day.
+        </div>
+
+        <div class="divider"></div>
+
+        <p class="message">
+            If I could choose one person to keep
+            in every lifetime, in every universe,
+            and in every possible story...
+
+            <br><br>
+
+            It would always be
+            <span class="highlight">
+                YOU.
+            </span>
+
+            <br><br>
+
+            You are my sweetest thought,
+            my safest place, and the most
+            beautiful chapter of my life.
+        </p>
+
+        <div class="divider"></div>
+
+        <p class="message highlight">
+            I don't just want you today.
+            I want you in all my tomorrows. ♡
+        </p>
+
+        <button onclick="revealLove()">
+            Open My Heart ♥
+        </button>
+
+        <div class="secret" id="secret">
+
+            No matter how many times
+            life makes me choose...
+
+            <br>
+
+            My heart will always choose you.
+
+            <br><br>
+
+            I LOVE YOU, ENDLESSLY. ❤️
+
+        </div>
+
+        <div class="footer">
+            FOREVER & ALWAYS ♡
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+// FALLING CHERRY RED PETALS
+
+function createPetals() {
+
+    for (let i = 0; i < 35; i++) {
+
+        const petal = document.createElement("div");
+
+        petal.className = "petal";
+
+        petal.style.left = Math.random() * 100 + "vw";
+
+        petal.style.animationDuration =
+            (5 + Math.random() * 8) + "s";
+
+        petal.style.animationDelay =
+            (Math.random() * 10) + "s";
+
+        petal.style.transform =
+            `rotate(${Math.random() * 360}deg)`;
+
+        petal.style.width =
+            (10 + Math.random() * 10) + "px";
+
+        petal.style.height =
+            (15 + Math.random() * 12) + "px";
+
+        document.body.appendChild(petal);
+    }
+}
+
+createPetals();
+
+
+// SECRET LOVE MESSAGE
+
+function revealLove() {
+
+    const secret = document.getElementById("secret");
+
+    secret.classList.toggle("show");
+
+    const button = document.querySelector("button");
+
+    if (secret.classList.contains("show")) {
+        button.innerHTML = "I Love You ♥";
+    } else {
+        button.innerHTML = "Open My Heart ♥";
+    }
+}
+
+</script>
+
+</body>
+</html>
